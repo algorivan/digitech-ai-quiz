@@ -29,6 +29,7 @@ export interface SingleChoiceQuestion {
   id: string
   kicker: string
   title: string
+  description: string
   diagramImage: string
   diagramCaption: string
   statChips: StatChip[]
@@ -80,10 +81,19 @@ export interface AiTypeItem {
 export interface MatchScenario {
   id: string
   sector: string
+  title: string
   metricBadge: string
+  description: string
   prompt: string
   correctTypeId: AiTypeItem['id']
   shortReason: string
+}
+
+export interface MatchOptionItem {
+  id: AiTypeItem['id']
+  letter: string
+  label: string
+  description: string
 }
 
 export interface CompareCardItem {
@@ -106,6 +116,20 @@ export const WEBINAR_META = {
   speakerRole: 'Managing Director PT Lentara Strategic Management',
   date: '15 Desember 2026',
 }
+
+export const ONBOARDING_DESCRIPTION =
+  'Pra-sesi interaktif ini dirancang sebagai pemanasan sebelum sesi utama Webinar Nasional Digitech University. Melalui kombinasi diagram visual, penjelasan singkat, dan kuis studi kasus berbasis cerita nyata, Anda akan memetakan bagaimana AI bekerja di dunia ekonomi dan bisnis—mulai dari model prediksi, chatbot, AI Automation, hingga AI Agent—agar siap masuk ke pembahasan portofolio karier sesuai divisi incaran Anda.'
+
+export const SLIDE_DESCRIPTIONS: Record<'act1' | 'act2' | 'act3' | 'act4' | 'act5', string> = {
+  act1: 'Dalam beberapa tahun terakhir, penggunaan AI di dunia ekonomi dan bisnis berkembang pesat dari sekadar alat peramal angka di tabel transaksi, menjadi asisten chat manual, lalu masuk ke jalur kerja otomatis (AI Automation), hingga AI Agent yang mampu mengeksekusi tujuan lintas aplikasi. Klik setiap era di bawah ini untuk memahami alur kerja, contoh kasus bisnis, dan keterbatasannya agar Anda tidak salah memilih solusi di dunia kerja.',
+  act2: 'Di dunia profesional, istilah "AI" tidak merujuk pada satu aplikasi chatbot yang sama untuk semua pekerjaan, melainkan lima kategori mesin dengan tingkat otonomi, kendali audit, dan kecepatan yang berbeda-beda. Jelajahi tiap kategori pada peta berikut agar Anda mampu membedakan kapan cukup memakai Predictive AI atau Copilot, dan kapan bisnis memerlukan AI Automation atau AI Agent.',
+  act3: 'Kesalahan yang sering terjadi di perusahaan adalah menyamakan AI Automation dengan AI Agent, padahal pola kerja dan profil risikonya sangat berbeda. AI Automation ideal untuk pekerjaan berulang dengan alur tetap (A → B → C) yang butuh konsistensi tinggi, sementara AI Agent cocok untuk target dinamis lintas banyak alat—namun tetap wajib dilengkapi gerbang persetujuan manusia sebelum menyentuh kas, kontrak, atau data sensitif.',
+  act4: 'Konsep Jagged Frontier (batas kemampuan yang bergerigi) menjelaskan mengapa AI bisa tampak sangat akurat pada tugas rutin seperti merangkum dokumen atau mengekstrak faktur, tetapi bisa salah fatal ketika menghadapi asumsi pasar nyata, komponen biaya tersembunyi, atau kesalahan berantai. Memahami batas ini membantu Anda mengetahui bagian mana yang aman didelegasikan ke AI dan mana yang mutlak membutuhkan audit manusia.',
+  act5: 'Memasuki pasar kerja 2026, perusahaan tidak lagi memberi nilai lebih pada pekerja yang sekadar menyalin mentah jawaban AI (Copy-Paster) atau mengoleksi puluhan nama aplikasi tanpa dampak bisnis (Tool Collector). Peluang karier terbaik dipegang oleh AI-Native Problem Solver—profesional yang menggabungkan keahlian divisinya dengan perancangan alur AI yang terukur, terverifikasi, dan terbukti hasilnya.',
+}
+
+export const ACT2_QUIZ_DESCRIPTION =
+  'Pada kuis babak ini, Anda akan menghadapi tiga soal studi kasus bisnis dari sektor yang berbeda. Bacalah uraian situasi pada setiap soal dengan saksama, lalu pilih satu jawaban (A, B, C, atau D) yang paling tepat menggambarkan kategori mesin AI untuk menyelesaikan masalah tersebut.'
 
 export const CHAPTER_OVERVIEW = [
   { num: '01', title: '4 Era AI Bisnis', duration: '2,5 mnt' },
@@ -166,6 +190,8 @@ export const ACT1_QUIZ: SingleChoiceQuestion = {
   id: 'q1-fmcg-bottleneck',
   kicker: '01 / Reality Check',
   title: 'Kasus Distributor FMCG: Kenapa Lembur Tidak Turun?',
+  description:
+    'Sebuah perusahaan distributor produk FMCG menerima rata-rata 400 faktur pembelian berformat PDF setiap hari yang harus direkap oleh 12 staf administrasi ke sistem pembukuan. Demi memangkas jam lembur, manajemen memutuskan membelikan langganan ChatGPT Plus untuk seluruh staf. Namun setelah dua bulan berjalan, jam lembur hampir tidak berkurang karena setiap staf tetap harus membuka email, mengunduh PDF, mengunggah file satu per satu ke kolom chat, lalu menyalin ulang hasilnya ke Excel secara manual.',
   diagramImage: 'act1-evolution.webp',
   diagramCaption: 'Bandingkan tahap Chatbot manual vs pipa AI Automation otomatis',
   statChips: [
@@ -174,38 +200,39 @@ export const ACT1_QUIZ: SingleChoiceQuestion = {
     { label: 'Alat Diberikan', value: 'ChatGPT Plus', tone: 'default' },
     { label: 'Hasil 2 Bulan', value: 'Lembur Tetap', tone: 'caution' },
   ],
-  question: 'Apa penyebab utama jam lembur tim admin hampir tidak berkurang?',
+  question:
+    'Berdasarkan cerita operasional di perusahaan distributor tersebut, apa penyebab utama jam lembur tim admin tidak berkurang dan solusi AI apa yang seharusnya dipilih?',
   options: [
     {
       id: 'a',
       label: 'A',
-      text: 'AI belum bisa membaca angka rupiah dalam bahasa Indonesia.',
+      text: 'Model AI hingga saat ini belum mampu membaca nominal angka rupiah maupun teks faktur dalam bahasa Indonesia.',
       isCorrect: false,
     },
     {
       id: 'b',
       label: 'B',
-      text: 'Chatbot masih butuh upload manual 400×/hari; kasus ini butuh AI Automation.',
+      text: 'Chatbot masih menuntut staf mengunggah dan menyalin data secara manual 400 kali sehari; kasus rutin bervolume tinggi ini membutuhkan AI Automation lintas aplikasi.',
       isCorrect: true,
     },
     {
       id: 'c',
       label: 'C',
-      text: 'Staf seharusnya langsung diganti AI Agent tanpa pengawasan.',
+      text: 'Seluruh 12 staf admin seharusnya langsung digantikan sepenuhnya oleh AI Agent otonom tanpa pengawasan maupun pengecekan manusia.',
       isCorrect: false,
     },
     {
       id: 'd',
       label: 'D',
-      text: 'AI berbasis cloud tidak cocok untuk bisnis distribusi FMCG.',
+      text: 'Teknologi AI berbasis cloud pada dasarnya tidak kompatibel untuk digunakan pada perusahaan distribusi sektor FMCG.',
       isCorrect: false,
     },
   ],
   correctTitle: 'Tepat! Chat ≠ Alur Otomatis',
   wrongTitle: 'Cek titik macet alurnya!',
   takeaways: [
-    'Chatbot mempercepat 1 tugas, tapi gagal memangkas bottleneck 400 file/hari.',
-    'Solusi tepat: AI Automation (n8n/Make) baca PDF → Excel/ERP → staf audit anomali.',
+    'Chatbot mempercepat 1 tugas individual, tetapi gagal menghilangkan bottleneck pengunggahan manual 400 file setiap hari.',
+    'Solusi yang tepat adalah AI Automation (misalnya n8n/Make) untuk membaca PDF otomatis ke Excel/ERP, sementara staf fokus mengaudit anomali.',
   ],
   pptSlideTag: 'Slide 8 PPT · Rewiring Workflow (McKinsey)',
 }
@@ -312,34 +339,66 @@ export const ACT2_MATCH_SCENARIOS: MatchScenario[] = [
   {
     id: 'm1-fintech',
     sector: 'Fintech & Bank',
+    title: 'Skoring Risiko Kredit UMKM Secara Real-Time',
     metricBadge: '10.000 pengajuan/jam',
-    prompt: 'Hitung probabilitas gagal bayar pinjaman UMKM dari mutasi rekening.',
+    description:
+      'Sebuah perusahaan fintech pembiayaan produktif menerima hingga 10.000 pengajuan pinjaman UMKM setiap jam. Tim manajemen risiko membutuhkan sistem yang mampu mengolah data numerik historis—seperti mutasi rekening, tren pemasukan, dan riwayat cicilan—untuk langsung menghitung probabilitas gagal bayar secara konsisten dalam hitungan milidetik.',
+    prompt:
+      'Berdasarkan kebutuhan pemrosesan data angka historis berskala besar tersebut, jenis mesin AI manakah yang paling tepat dipilih?',
     correctTypeId: 'predictive',
-    shortReason: 'Skor risiko massal berbasis angka historis = wilayah Predictive AI.',
+    shortReason: 'Penghitungan skor risiko massal berbasis pola angka historis merupakan kekuatan utama Predictive AI.',
   },
   {
     id: 'm2-invoice',
     sector: 'Keuangan UMKM',
+    title: 'Pencatatan Faktur PDF Otomatis & Notifikasi WhatsApp',
     metricBadge: 'Email → Sheet → WA',
-    prompt: 'Tiap invoice PDF masuk, catat ke Sheets & kirim alert WA jika > Rp5 juta.',
+    description:
+      'Tim keuangan sebuah bisnis distribusi UMKM menerima puluhan hingga ratusan invoice berformat PDF lewat email setiap hari. Mereka ingin setiap file yang masuk otomatis dibaca detail nominalnya, langsung dimasukkan ke baris baru di Google Sheets, lalu mengirimkan pesan peringatan WhatsApp ke manajer keuangan khusus apabila nilai tagihan di atas Rp5 juta.',
+    prompt:
+      'Karena alur kerjanya berulang dengan pemicu dan aturan perpindahan data lintas aplikasi yang pasti, kategori AI manakah yang paling sesuai?',
     correctTypeId: 'automation',
-    shortReason: 'Pemicu tetap lintas aplikasi secara berulang = ideal untuk AI Automation (n8n/Make).',
+    shortReason: 'Pemicu tetap yang berulang lintas aplikasi (Email → Sheets → WhatsApp) paling ideal dibangun dengan AI Automation seperti n8n atau Make.',
   },
   {
     id: 'm3-competitor',
     sector: 'Pengembangan Bisnis',
+    title: 'Riset Harga & Celah Pasar 12 Situs Kompetitor',
     metricBadge: '12 situs kompetitor',
-    prompt: 'Buka 12 situs pesaing, bandingkan paket harga, temukan celah pasar minggu ini.',
+    description:
+      'Tim pengembangan bisnis ditugaskan memantau 12 situs web pesaing setiap minggu untuk membandingkan paket harga, promo terbaru, dan fitur unggulan, lalu menyusun temuan celah pasar minggu ini. Karena tata letak setiap situs berbeda dan informasi bisa tersebar di beberapa halaman, sistem perlu merencanakan langkah penelusuran serta memilih alat risetnya secara fleksibel.',
+    prompt:
+      'Untuk pekerjaan multi-langkah yang dinamis dan membutuhkan perencanaan serta penggunaan berbagai tools secara mandiri tersebut, jenis AI manakah yang paling cocok?',
     correctTypeId: 'agent',
-    shortReason: 'Langkah pencarian dinamis & butuh perencanaan berulang = wilayah AI Agent.',
+    shortReason: 'Tugas riset terbuka dengan langkah penelusuran dinamis dan penggunaan banyak tools secara mandiri merupakan wilayah AI Agent.',
   },
 ]
 
-export const ACT2_MATCH_OPTIONS: { id: AiTypeItem['id']; label: string }[] = [
-  { id: 'predictive', label: 'Predictive AI' },
-  { id: 'generative', label: 'Generative Copilot' },
-  { id: 'automation', label: 'AI Automation' },
-  { id: 'agent', label: 'AI Agent' },
+export const ACT2_MATCH_OPTIONS: MatchOptionItem[] = [
+  {
+    id: 'predictive',
+    letter: 'A',
+    label: 'Predictive AI',
+    description: 'Model machine learning untuk menghitung skor risiko dan memprediksi angka dari data tabel historis.',
+  },
+  {
+    id: 'generative',
+    letter: 'B',
+    label: 'Generative Copilot',
+    description: 'Asisten berbasis prompt manual untuk membantu menyusun draf teks, ringkasan dokumen, atau rumus kerja.',
+  },
+  {
+    id: 'automation',
+    letter: 'C',
+    label: 'AI Automation',
+    description: 'Alur kerja otomatis tetap (trigger → ekstrak/proses → update sistem) untuk tugas rutin lintas aplikasi.',
+  },
+  {
+    id: 'agent',
+    letter: 'D',
+    label: 'AI Agent',
+    description: 'Sistem otonom berbasis tujuan yang menyusun rencana, memakai berbagai tools, dan mengevaluasi langkahnya sendiri.',
+  },
 ]
 
 export const ACT3_COMPARE_CARDS: CompareCardItem[] = [
@@ -380,6 +439,8 @@ export const ACT3_QUIZ: SingleChoiceQuestion = {
   id: 'q3-refund-architecture',
   kicker: '03 / Arsitektur Bisnis',
   title: 'Desain Sistem Refund: Cepat Tanpa Bocor Kas',
+  description:
+    'Sebuah penyelenggara pelatihan online menerima sekitar 300 tiket permintaan refund setiap bulan dengan nominal antara Rp100.000 hingga Rp500.000 per peserta. Setiap pengajuan memuat data sensitif berupa bukti transfer, nomor rekening, dan identitas pendaftar. Manajemen ingin proses penyortiran tiket menjadi jauh lebih cepat tanpa membuka celah salah transfer, pencairan ganda, ataupun kebocoran data pribadi peserta.',
   diagramImage: 'act3-automation-vs-agent.webp',
   diagramCaption: 'Perhatikan gerbang verifikasi manusia di depan brankas kas',
   statChips: [
@@ -387,38 +448,39 @@ export const ACT3_QUIZ: SingleChoiceQuestion = {
     { label: 'Nilai Refund', value: 'Rp100rb–500rb', tone: 'default' },
     { label: 'Risiko', value: 'Kas & Data Pribadi', tone: 'caution' },
   ],
-  question: 'Arsitektur AI mana yang paling aman dan profesional untuk bisnis?',
+  question:
+    'Melihat volume tiket dan risiko keamanan kas serta privasi data di atas, rancangan arsitektur AI manakah yang paling aman dan profesional untuk diterapkan?',
   options: [
     {
       id: 'a',
       label: 'A',
-      text: 'Beri AI Agent akses transfer rekening langsung agar cair otomatis dalam 10 detik.',
+      text: 'Memberikan akses transfer rekening bank langsung kepada AI Agent agar setiap permintaan refund langsung cair otomatis dalam 10 detik tanpa persetujuan staf.',
       isCorrect: false,
     },
     {
       id: 'b',
       label: 'B',
-      text: 'AI Automation sortir tiket & cek bukti; tim keuangan tetap pegang tombol transfer.',
+      text: 'Menggunakan AI Automation untuk menyortir tiket dan memeriksa kelengkapan bukti secara otomatis, sementara tim keuangan tetap memegang verifikasi akhir dan tombol transfer dana.',
       isCorrect: true,
     },
     {
       id: 'c',
       label: 'C',
-      text: 'Unggah seluruh mutasi bank & KTP peserta ke chatbot publik gratis.',
+      text: 'Mengunggah seluruh file mutasi bank, nomor rekening, dan foto KTP peserta ke layanan chatbot publik gratis agar dirangkum secara manual.',
       isCorrect: false,
     },
     {
       id: 'd',
       label: 'D',
-      text: 'Tolak semua AI dan rekap 300 tiket refund di buku tulis manual.',
+      text: 'Menolak seluruh penggunaan teknologi AI dan mewajibkan staf merekap 300 tiket refund secara manual di buku tulis agar terasa aman.',
       isCorrect: false,
     },
   ],
   correctTitle: 'Tepat! Otomasi Terbatas + Human-in-the-Loop',
   wrongTitle: 'Hati-hati risiko kas & privasi!',
   takeaways: [
-    'Otomatiskan sortir & cek kelengkapan (AI Automation) demi kecepatan.',
-    'Keputusan uang keluar & data sensitif wajib diverifikasi manusia.',
+    'Otomatiskan pekerjaan penyortiran dan pemeriksaan kelengkapan berkas dengan AI Automation untuk memangkas waktu proses.',
+    'Keputusan pencairan uang dan pengelolaan data sensitif wajib memiliki gerbang verifikasi manusia (human-in-the-loop).',
   ],
   pptSlideTag: 'Slide 10–11 & 20 PPT · Alur Pembayaran & Risiko',
 }
@@ -447,6 +509,8 @@ export const ACT4_QUIZ: SingleChoiceQuestion = {
   id: 'q4-coffee-audit',
   kicker: '04 / Audit Output AI',
   title: 'Temukan Celah Fatal pada Laporan AI Agent Ini',
+  description:
+    'Seorang calon pengusaha meminta bantuan AI Agent untuk menyusun proyeksi kelayakan bisnis kedai kopi baru di dekat kampus. Dengan gaya bahasa yang sangat meyakinkan, AI Agent memproyeksikan penjualan 1.500 gelas per bulan (50 gelas per hari) seharga Rp20.000 sehingga menghasilkan omzet Rp30 juta, lalu hanya menguranginya dengan biaya sewa lapak Rp6 juta untuk mengklaim laba bersih Rp24 juta per bulan dan langsung menyarankan ekspansi ke 3 cabang.',
   diagramImage: 'act4-jagged-frontier.webp',
   diagramCaption: 'Gunakan kaca pembesar auditor untuk memeriksa asumsi bisnis',
   statChips: [
@@ -460,38 +524,39 @@ export const ACT4_QUIZ: SingleChoiceQuestion = {
     { label: 'Bahan Baku, Listrik, Gaji Barista', amount: 'TIDAK DIHITUNG (?)', tone: 'missing' },
     { label: 'Klaim Laba Bersih AI Agent', amount: '+ Rp24.000.000', tone: 'claim' },
   ],
-  question: 'Perkalian AI 100% benar — celah bisnis paling fatal apa yang terlewat?',
+  question:
+    'Meskipun perhitungan perkalian dan pengurangan AI tersebut 100% benar secara matematis, celah analisis bisnis paling fatal apakah yang terlewat dari laporan itu?',
   options: [
     {
       id: 'a',
       label: 'A',
-      text: 'Harga Rp20.000 terlalu bulat untuk dihitung oleh model AI.',
+      text: 'Harga jual Rp20.000 per gelas terlalu bulat sehingga model AI kesulitan melakukan perhitungan margin yang presisi.',
       isCorrect: false,
     },
     {
       id: 'b',
       label: 'B',
-      text: 'Biaya variabel (kopi, gelas, listrik, gaji) hilang & target 50 gelas/hari belum teruji.',
+      text: 'Komponen biaya variabel dan operasional penting (bahan baku kopi, gelas, listrik, gaji barista) tidak dimasukkan, serta asumsi penjualan 50 gelas/hari belum pernah diuji di pasar nyata.',
       isCorrect: true,
     },
     {
       id: 'c',
       label: 'C',
-      text: 'Laporan AI belum dilengkapi grafik 3D warna-warni.',
+      text: 'Laporan kelayakan bisnis dari AI Agent tersebut belum disajikan bersama grafik batang 3D berwarna agar menarik dibaca investor.',
       isCorrect: false,
     },
     {
       id: 'd',
       label: 'D',
-      text: 'Biaya sewa lapak seharusnya dihapus dari laporan bulan pertama.',
+      text: 'Biaya sewa lapak sebesar Rp6.000.000 seharusnya tidak perlu dimasukkan ke dalam perhitungan laporan laba rugi bulan pertama.',
       isCorrect: false,
     },
   ],
   correctTitle: 'Audit Tajam! Aritmetika Benar ≠ Bisnis Untung',
   wrongTitle: 'Cek ulang pos biaya yang hilang pada struk!',
   takeaways: [
-    'Omzet minus sewa BUKAN laba bersih — COGS & biaya operasional wajib masuk.',
-    'Target volume penjualan (50 gelas/hari) harus dibuktikan uji pasar, bukan asumsi AI.',
+    'Omzet dikurangi biaya sewa bukanlah laba bersih — harga pokok penjualan (COGS) dan biaya operasional wajib dihitung lengkap.',
+    'Target volume penjualan 50 gelas per hari harus dibuktikan lewat uji permintaan pasar, bukan diterima mentah dari asumsi AI.',
   ],
   pptSlideTag: 'Slide 14–18 PPT · Audit Proyeksi Rp100 Juta & Titik Impas',
 }
@@ -530,6 +595,8 @@ export const DIVISIONS: DivisionInfo[] = [
       id: 'q5-bizdev',
       kicker: '05 / Misi Pengembangan Bisnis',
       title: 'Peta 15 Kompetitor & Strategi Harga dalam 24 Jam',
+      description:
+        'Sebagai staf magang di divisi Pengembangan Bisnis, Anda diminta direktur menyiapkan tabel perbandingan paket dari 15 kompetitor beserta rekomendasi tarif produk baru hanya dalam waktu 24 jam. Data tersebut akan langsung dipakai untuk rapat penentuan harga dan perhitungan titik impas perusahaan minggu depan.',
       diagramImage: 'act5-career-tiers.webp',
       diagramCaption: 'Peran Anda: AI mengumpulkan, manusia memverifikasi & memodelkan harga',
       statChips: [
@@ -537,32 +604,39 @@ export const DIVISIONS: DivisionInfo[] = [
         { label: 'Tenggat', value: '24 Jam', tone: 'caution' },
         { label: 'Output', value: 'Rekomendasi Tarif', tone: 'success' },
       ],
-      question: 'Langkah mana yang menunjukkan kualitas AI-Native Problem Solver?',
+      question:
+        'Dalam situasi tenggat ketat tersebut, langkah kerja manakah yang paling menunjukkan kualitas seorang AI-Native Problem Solver?',
       options: [
         {
           id: 'a',
           label: 'A',
-          text: 'Minta chatbot mengarang daftar harga 15 pesaing lalu langsung kirim ke direktur.',
+          text: 'Meminta chatbot langsung mengarang estimasi daftar harga 15 pesaing berdasarkan ingatan model, lalu segera mengirimkannya ke direktur tanpa pengecekan.',
           isCorrect: false,
         },
         {
           id: 'b',
           label: 'B',
-          text: 'AI Agent kumpulkan data situs resmi; Anda cek tarif/tanggal asli & uji titik impas.',
+          text: 'Memanfaatkan AI Agent untuk menghimpun data dari situs resmi kompetitor, lalu Anda memverifikasi tanggal serta tarif aslinya dan menguji perhitungan titik impas sebelum merekomendasikan harga.',
           isCorrect: true,
         },
         {
           id: 'c',
           label: 'C',
-          text: 'Fokus mendesain slide kosong dulu tanpa memverifikasi data kompetitor.',
+          text: 'Menghabiskan sebagian besar waktu untuk mempercantik template desain slide presentasi sambil menunda verifikasi data harga kompetitor.',
+          isCorrect: false,
+        },
+        {
+          id: 'd',
+          label: 'D',
+          text: 'Menolak penggunaan AI sama sekali dan menyalin manual seluruh halaman web 15 pesaing satu per satu hingga melewati tenggat 24 jam.',
           isCorrect: false,
         },
       ],
       correctTitle: 'Siap Unggul di Pengembangan Bisnis!',
       wrongTitle: 'Ingat batas tugas AI vs Auditor Manusia',
       takeaways: [
-        'AI Agent mempercepat riset pesaing dari hari ke menit.',
-        'Keputusan tarif wajib berbasis verifikasi tanggal/tarif asli & titik impas.',
+        'AI Agent mempercepat pengumpulan data 15 pesaing dari hitungan hari menjadi menit.',
+        'Keputusan rekomendasi tarif tetap wajib berbasis verifikasi sumber asli dan simulasi titik impas oleh manusia.',
       ],
       pptSlideTag: 'Slide 13 & 21 PPT · Portofolio Magang BizDev',
     },
@@ -576,6 +650,8 @@ export const DIVISIONS: DivisionInfo[] = [
       id: 'q5-finance',
       kicker: '05 / Misi Keuangan & Akuntansi',
       title: 'Rekonsiliasi 250 Kuitansi & Simulasi Biaya +20%',
+      description:
+        'Menjelang penutupan buku bulanan, tim Keuangan & Akuntansi harus merekonsiliasi 250 kuitansi operasional sekaligus menyiapkan simulasi arus kas jika biaya bahan baku naik 20% bulan depan. Laporan ini harus bebas dari kesalahan rumus serta tetap menjaga kerahasiaan data keuangan internal perusahaan.',
       diagramImage: 'act5-career-tiers.webp',
       diagramCaption: 'Peran Anda: AI otomasi input, akuntan audit rumus & kas',
       statChips: [
@@ -583,32 +659,39 @@ export const DIVISIONS: DivisionInfo[] = [
         { label: 'Skenario', value: 'Biaya +20%', tone: 'caution' },
         { label: 'Standar', value: '0 Error Rumus', tone: 'success' },
       ],
-      question: 'Pembagian kerja AI dan manusia mana yang paling kredibel?',
+      question:
+        'Pembagian kerja antara sistem AI dan staf keuangan manakah yang paling kredibel, akurat, dan aman secara tata kelola?',
       options: [
         {
           id: 'a',
           label: 'A',
-          text: 'AI Automation rekap kuitansi ke Sheet + draf skenario; Anda hitung ulang rumus & cek nominal besar.',
+          text: 'Menggunakan AI Automation di lingkungan aman untuk merekap 250 kuitansi ke spreadsheet dan menyiapkan draf skenario, lalu Anda menghitung ulang rumus utama serta memeriksa transaksi bernilai besar.',
           isCorrect: true,
         },
         {
           id: 'b',
           label: 'B',
-          text: 'Biarkan AI menyetujui pencairan dana otomatis tanpa cek rumus.',
+          text: 'Membiarkan sistem AI menyusun laporan sekaligus menyetujui pencairan dana operasional secara otomatis tanpa audit rumus.',
           isCorrect: false,
         },
         {
           id: 'c',
           label: 'C',
-          text: 'Unggah data gaji & nomor rekening ke chatbot publik gratis.',
+          text: 'Mengunggah seluruh file daftar gaji karyawan, mutasi kas, dan nomor rekening perusahaan ke chatbot publik gratis agar cepat selesai.',
+          isCorrect: false,
+        },
+        {
+          id: 'd',
+          label: 'D',
+          text: 'Menggunakan angka perkiraan rata-rata yang dibuat chatbot untuk menggantikan 250 kuitansi fisik agar tidak perlu melakukan rekonsiliasi.',
           isCorrect: false,
         },
       ],
       correctTitle: 'Standar Profesional Keuangan Era AI!',
       wrongTitle: 'Rumus & kerahasiaan data tidak boleh dilepas',
       takeaways: [
-        'AI Automation memangkas jam input ratusan kuitansi.',
-        'Akuntan tetap mengunci rumus, satuan, privasi data & persetujuan kas.',
+        'AI Automation memangkas jam kerja input ratusan kuitansi secara signifikan.',
+        'Akuntan tetap memegang kendali atas validasi rumus, satuan angka, kerahasiaan data, dan persetujuan kas.',
       ],
       pptSlideTag: 'Slide 13–16 PPT · Titik Impas & ROI 300%',
     },
@@ -622,6 +705,8 @@ export const DIVISIONS: DivisionInfo[] = [
       id: 'q5-marketing',
       kicker: '05 / Misi Pemasaran & Pertumbuhan',
       title: 'Tarik 500 Peserta dalam 30 Hari dengan Budget Ketat',
+      description:
+        'Divisi Pemasaran & Pertumbuhan mendapat target mendatangkan 500 peserta berbayar dalam 30 hari dengan anggaran iklan yang sangat ketat. Setiap rupiah biaya akuisisi (CAC) harus terpantau agar tidak terbuang pada pesan promosi yang tidak menghasilkan pendaftar, sekaligus menjaga reputasi merek dari klaim iklan yang menyesatkan.',
       diagramImage: 'act5-career-tiers.webp',
       diagramCaption: 'Peran Anda: AI percepat variasi & tracking, Anda jaga klaim & CAC',
       statChips: [
@@ -629,32 +714,39 @@ export const DIVISIONS: DivisionInfo[] = [
         { label: 'Durasi', value: '30 Hari', tone: 'caution' },
         { label: 'Metrik', value: 'Biaya / Bayar', tone: 'success' },
       ],
-      question: 'Strategi AI mana yang memberi dampak bisnis paling sehat?',
+      question:
+        'Strategi pemanfaatan AI manakah yang paling efektif menghasilkan pertumbuhan peserta sekaligus menjaga keamanan reputasi dan anggaran iklan?',
       options: [
         {
           id: 'a',
           label: 'A',
-          text: 'Posting otomatis 50 iklan klaim "pasti sukses 100%" tanpa cek aturan.',
+          text: 'Menjadwalkan publikasi otomatis 50 iklan buatan AI berisi klaim sensasional seperti "pasti sukses 100%" tanpa meninjau kesesuaian produk maupun aturan iklan.',
           isCorrect: false,
         },
         {
           id: 'b',
           label: 'B',
-          text: 'AI buat variasi pesan & otomasi pantau konversi; Anda cek klaim & alokasi budget iklan.',
+          text: 'Memanfaatkan AI untuk membuat variasi copy kampanye dan mengotomasi laporan konversi harian, sementara Anda memverifikasi klaim pesan serta mengatur alokasi budget berdasarkan biaya per peserta berbayar.',
           isCorrect: true,
         },
         {
           id: 'c',
           label: 'C',
-          text: 'Buat satu poster manual tanpa melacak jumlah peserta berbayar.',
+          text: 'Membuat satu poster promosi secara manual lalu menayangkannya selama 30 hari penuh tanpa pernah melacak jumlah peserta yang benar-benar membayar.',
+          isCorrect: false,
+        },
+        {
+          id: 'd',
+          label: 'D',
+          text: 'Menyerahkan seluruh anggaran iklan ke AI untuk membeli ribuan tayangan di kanal acak demi mengejar jumlah like tanpa mengukur pendaftaran.',
           isCorrect: false,
         },
       ],
       correctTitle: 'Pola Pikir Growth Marketer Modern!',
       wrongTitle: 'Klaim promosi & budget iklan tanggung jawab manusia',
       takeaways: [
-        'AI unggul membuat variasi pesan & melacak rasio konversi harian.',
-        'Keputusan belanja promosi tetap mengikuti bukti peserta berbayar.',
+        'AI sangat kuat untuk mempercepat variasi pesan kampanye dan memantau rasio konversi secara berkala.',
+        'Keputusan klaim promosi dan belanja iklan tetap harus dikendalikan manusia berbasis bukti peserta berbayar.',
       ],
       pptSlideTag: 'Slide 4, 5 & 7 PPT · CAC & Bukti Permintaan',
     },
@@ -668,6 +760,8 @@ export const DIVISIONS: DivisionInfo[] = [
       id: 'q5-operations',
       kicker: '05 / Misi Operasional',
       title: 'Audit 180 Catatan Kendala Sebelum Registrasi Dibuka',
+      description:
+        'Dua hari sebelum portal registrasi besar dibuka ke publik, tim Operasional menerima 180 catatan kendala dari uji coba internal. Sebagian besar laporan berupa masalah tampilan ringan, tetapi di antara ratusan catatan tersebut terselip kasus kegagalan pembayaran yang berpotensi melumpuhkan transaksi ribuan pengguna pada hari-H.',
       diagramImage: 'act5-career-tiers.webp',
       diagramCaption: 'Peran Anda: AI kelompokkan pola, Anda uji alur paling fatal',
       statChips: [
@@ -675,32 +769,39 @@ export const DIVISIONS: DivisionInfo[] = [
         { label: 'Risiko', value: 'Gagal Bayar', tone: 'caution' },
         { label: 'Target', value: 'Zero Downtime', tone: 'success' },
       ],
-      question: 'Cara terbaik memanfaatkan AI agar hari-H bebas macet?',
+      question:
+        'Bagaimana cara terbaik mengombinasikan kemampuan AI dan pengujian tim operasional agar hari-H registrasi berjalan bebas hambatan?',
       options: [
         {
           id: 'a',
           label: 'A',
-          text: 'AI kelompokkan 180 catatan; Anda uji ulang alur gagal & prioritaskan bug paling fatal.',
+          text: 'Menggunakan AI untuk mengelompokkan 180 catatan kendala berdasarkan pola dan tingkat keparahan, lalu tim operasional menguji ulang langsung alur pembayaran yang gagal serta memprioritaskan perbaikan bug paling fatal.',
           isCorrect: true,
         },
         {
           id: 'b',
           label: 'B',
-          text: 'Anggap sistem aman karena 90% lancar, abaikan 10% yang gagal bayar.',
+          text: 'Menganggap sistem sudah cukup aman untuk diluncurkan karena 90% uji coba berjalan lancar dan mengabaikan 10% kasus gagal bayar.',
           isCorrect: false,
         },
         {
           id: 'c',
           label: 'C',
-          text: 'Hapus kendala yang jarang muncul agar laporan terlihat bersih.',
+          text: 'Menghapus catatan kendala yang hanya muncul satu atau dua kali dari tabel rekap agar laporan kesiapan kepada pimpinan terlihat bersih.',
+          isCorrect: false,
+        },
+        {
+          id: 'd',
+          label: 'D',
+          text: 'Meminta chatbot menulis surat pernyataan bahwa sistem siap dipakai tanpa melakukan uji ulang langsung pada alur pembayaran.',
           isCorrect: false,
         },
       ],
       correctTitle: 'Naluri Operasional Sadar Risiko Sistemik!',
       wrongTitle: '1 bug langka bisa melumpuhkan seluruh acara',
       takeaways: [
-        'AI cepat merangkum frekuensi kendala dari ratusan laporan mentah.',
-        'Prioritas perbaikan ditentukan keparahan + uji ulang langsung oleh tim.',
+        'AI mempercepat pengelompokan ratusan log mentah sehingga pola kendala terlihat dalam hitungan menit.',
+        'Prioritas perbaikan harus ditentukan berdasarkan dampak fatal (seperti gagal bayar) dan dibuktikan lewat uji ulang langsung oleh manusia.',
       ],
       pptSlideTag: 'Slide 6 & 12 PPT · Pipeline 40 Tiket Unik',
     },
@@ -714,6 +815,8 @@ export const DIVISIONS: DivisionInfo[] = [
       id: 'q5-academic',
       kicker: '05 / Misi Akademik & Produk',
       title: 'Produksi 60 Soal Ekonomi Bisnis Tanpa Turun Mutu',
+      description:
+        'Divisi Akademik & Produk perlu menyusun 60 soal studi kasus ekonomi dan bisnis berbasis kisi-kisi resmi untuk asesmen nasional dalam waktu terbatas. Kredibilitas lembaga sangat bergantung pada ketepatan kunci jawaban hitungan, kejelasan konteks kasus, serta keseimbangan tingkat kesulitan agar ujian berlangsung adil.',
       diagramImage: 'act5-career-tiers.webp',
       diagramCaption: 'Peran Anda: AI percepat draf, Anda kalibrasi kunci & kesulitan',
       statChips: [
@@ -721,32 +824,39 @@ export const DIVISIONS: DivisionInfo[] = [
         { label: 'Acuan', value: 'Kisi-Kisi Resmi', tone: 'default' },
         { label: 'Kunci', value: '100% Teruji', tone: 'success' },
       ],
-      question: 'Alur produksi mana yang menjaga mutu sekaligus hemat waktu?',
+      question:
+        'Alur produksi soal manakah yang paling tepat untuk menghemat waktu pengerjaan tanpa mengorbankan mutu akademik?',
       options: [
         {
           id: 'a',
           label: 'A',
-          text: 'Salin langsung 60 soal dan kunci jawaban AI ke portal ujian.',
+          text: 'Menyalin langsung 60 soal beserta kunci jawaban hasil keluaran AI ke portal ujian resmi tanpa verifikasi ulang.',
           isCorrect: false,
         },
         {
           id: 'b',
           label: 'B',
-          text: 'AI susun draf sesuai kisi-kisi; Anda uji kunci hitungan & kalibrasi tingkat kesulitan.',
+          text: 'Menggunakan AI untuk mempercepat penyusunan draf soal sesuai kisi-kisi resmi, lalu Anda menguji ulang seluruh kunci hitungan, akurasi konteks ekonomi, dan kalibrasi tingkat kesulitannya.',
           isCorrect: true,
         },
         {
           id: 'c',
           label: 'C',
-          text: 'Biarkan AI Agent mempublikasikan soal otomatis tanpa review.',
+          text: 'Membiarkan AI Agent membuat dan langsung mempublikasikan soal ke peserta ujian secara otomatis tanpa peninjauan tim akademik.',
+          isCorrect: false,
+        },
+        {
+          id: 'd',
+          label: 'D',
+          text: 'Mengubah seluruh soal studi kasus menjadi soal hafalan definisi singkat agar tidak perlu memeriksa perhitungan angka.',
           isCorrect: false,
         },
       ],
       correctTitle: 'Cepat Diproduksi, Terjaga Kredibilitasnya!',
       wrongTitle: 'Kunci jawaban & kalibrasi kesulitan wajib diuji manusia',
       takeaways: [
-        'AI hebat sebagai akselerator draf variasi studi kasus.',
-        'Pengujian kunci & akurasi angka ekonomi menjaga kepercayaan peserta.',
+        'AI unggul sebagai akselerator pembuatan draf variasi studi kasus sesuai kisi-kisi.',
+        'Pengujian kunci hitungan dan kalibrasi tingkat kesulitan oleh tim akademik menjaga kepercayaan peserta.',
       ],
       pptSlideTag: 'Slide 13 & 19 PPT · Uji Akademik & PNAS 2025',
     },
@@ -760,6 +870,8 @@ export const DIVISIONS: DivisionInfo[] = [
       id: 'q5-support',
       kicker: '05 / Misi Layanan Pelanggan',
       title: 'Lonjakan 500 Pesan 2 Jam Sebelum Batas Daftar',
+      description:
+        'Dua jam menjelang penutupan pendaftaran acara nasional, kanal WhatsApp dan helpdesk divisi Layanan Pelanggan dibanjiri 500 pesan sekaligus. Pertanyaan yang masuk sangat beragam—mulai dari pertanyaan rutin soal jadwal dan tautan daftar, hingga kasus krusial seperti bukti transfer ganda dan kesalahan nominal yang butuh ketelitian tinggi.',
       diagramImage: 'act5-career-tiers.webp',
       diagramCaption: 'Peran Anda: AI otomasi triase, petugas tangani kasus ambigu',
       statChips: [
@@ -767,32 +879,39 @@ export const DIVISIONS: DivisionInfo[] = [
         { label: 'Jendela', value: '2 Jam', tone: 'brand' },
         { label: 'Target', value: 'Cepat & Akurat', tone: 'success' },
       ],
-      question: 'Desain kolaborasi AI Automation & petugas mana yang terbaik?',
+      question:
+        'Desain kolaborasi antara AI Automation dan petugas layanan pelanggan manakah yang paling efektif menjaga kecepatan respons sekaligus akurasi?',
       options: [
         {
           id: 'a',
           label: 'A',
-          text: 'AI Automation triase & siapkan draf sesuai panduan; petugas tangani kasus ambigu & transfer.',
+          text: 'Menggunakan AI Automation untuk menyortir kategori pesan dan menyiapkan draf balasan pertanyaan rutin sesuai panduan resmi, sementara petugas fokus menangani kasus ambigu serta verifikasi bukti transfer.',
           isCorrect: true,
         },
         {
           id: 'b',
           label: 'B',
-          text: 'Biarkan bot membalas semua keluhan bebas tanpa pedoman resmi.',
+          text: 'Membiarkan bot AI membalas semua 500 keluhan secara bebas tanpa panduan resmi dan tanpa jalur eskalasi ke petugas.',
           isCorrect: false,
         },
         {
           id: 'c',
           label: 'C',
-          text: 'Tutup seluruh kanal chat sampai lonjakan pesan berhenti sendiri.',
+          text: 'Menutup sementara seluruh kanal layanan pelanggan hingga tenggat pendaftaran lewat agar antrean pesan berhenti sendiri.',
+          isCorrect: false,
+        },
+        {
+          id: 'd',
+          label: 'D',
+          text: 'Mengirimkan satu balasan massal generik yang sama ke semua 500 pengirim meskipun keluhan mereka menyangkut kegagalan transfer.',
           isCorrect: false,
         },
       ],
       correctTitle: 'SLA Cepat Tanpa Korbankan Akurasi!',
       wrongTitle: 'Cepat tapi keliru justru merusak kepercayaan',
       takeaways: [
-        'Asisten & otomasi AI mengangkat produktivitas staf pemula hingga +30%.',
-        'Kasus ambigu dan verifikasi transfer tetap ditangani tim manusia.',
+        'Triase otomatis dan asisten draf AI terbukti mampu mengangkat produktivitas staf layanan pelanggan secara nyata.',
+        'Kasus ambigu, komplain sensitif, dan verifikasi pembayaran tetap membutuhkan penanganan petugas manusia.',
       ],
       pptSlideTag: 'Slide 5, 9 & 10 PPT · Studi 5.172 Agen Layanan',
     },

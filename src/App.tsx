@@ -31,7 +31,7 @@ const STEP_LABELS = [
   '01 Slide',
   '01 Kuis',
   '02 Slide',
-  '02 Match',
+  '02 Kuis',
   '03 Slide',
   '03 Kuis',
   '04 Slide',

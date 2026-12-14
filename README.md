@@ -11,7 +11,7 @@ Aplikasi web kuis interaktif berdurasi **15 menit** (mode *self-paced*) yang mem
 
 1. **Babak 00 — Onboarding**: Input nama, jurusan/kampus (opsional), dan pilih 1 dari 6 divisi incaran (selaras Slide 2 & Slide 13 PPT utama).
 2. **Babak 01 — Gelombang AI Ekonomi & Bisnis (2022–2026)**: Timeline 4 era (*Predictive AI → Chatbot → AI Automation → AI Agent*) + Kuis kasus distribusi FMCG (400 faktur PDF/hari).
-3. **Babak 02 — Peta 5 Jenis AI di Dunia Nyata**: Comparator interaktif 5 kategori AI + Kuis pencocokan 3 kasus ekonomi & bisnis (Fintech, Keuangan UMKM, Riset Kompetitor).
+3. **Babak 02 — Peta 5 Jenis AI di Dunia Nyata**: Comparator interaktif 5 kategori AI + Kuis 3 soal studi kasus pilihan ganda (Fintech, Keuangan UMKM, Riset Kompetitor).
 4. **Babak 03 — AI Automation vs AI Agent & Ekosistem**: Matriks perbandingan Chatbot vs Automation (n8n, Make, Power Automate) vs Agent (OpenAI Agents, Claude Code, Vertex AI, LangGraph, CrewAI) + Closed vs Open-Weight + Kuis arsitektur sistem *refund* (*human-in-the-loop*).
 5. **Babak 04 — Jagged Frontier & Audit Bisnis**: Batas kemampuan AI + 3 jebakan klasik + Latihan audit output AI Agent pada kelayakan usaha kedai kopi.
 6. **Babak 05 — Peran Manusia di Divisimu**: 3 tipe pekerja di era AI + Skenario personal sesuai divisi yang dipilih di Babak 00.

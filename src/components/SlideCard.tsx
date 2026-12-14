@@ -7,6 +7,7 @@ import {
   ACT4_FRONTIER,
   ACT5_ARCHETYPES,
   type DivisionInfo,
+  SLIDE_DESCRIPTIONS,
 } from '../data/quizData'
 import { DiagramSpotlight } from './DiagramSpotlight'
 
@@ -44,6 +45,8 @@ export function SlideCard({ act, participantName, division, onBack, onNext }: Sl
           </div>
 
           <h2 className="section-title">Dari Prediksi Angka ke AI Agent (2022–2026)</h2>
+
+          <p className="slide-description">{SLIDE_DESCRIPTIONS.act1}</p>
 
           <div className="era-selector" role="tablist" aria-label="Empat era AI bisnis">
             {ACT1_ERAS.map((era) => {
@@ -124,6 +127,8 @@ export function SlideCard({ act, participantName, division, onBack, onNext }: Sl
           </div>
 
           <h2 className="section-title">Klik Tiap Pulau Mesin AI untuk Membandingkan</h2>
+
+          <p className="slide-description">{SLIDE_DESCRIPTIONS.act2}</p>
 
           <div className="tab-strip" role="tablist" aria-label="Lima jenis AI bisnis">
             {ACT2_AI_TYPES.map((item) => {
@@ -233,6 +238,8 @@ export function SlideCard({ act, participantName, division, onBack, onNext }: Sl
 
           <h2 className="section-title">Jalur Tetap Automation (Kiri) vs Ekosistem AI Agent (Kanan)</h2>
 
+          <p className="slide-description">{SLIDE_DESCRIPTIONS.act3}</p>
+
           <DiagramSpotlight
             imageName="act3-automation-vs-agent.webp"
             alt="Diagram perbandingan sisi kiri jalur tetap AI Automation dengan gembok keamanan dan sisi kanan AI Agent otonom dengan gerbang verifikasi manusia"
@@ -331,6 +338,8 @@ export function SlideCard({ act, participantName, division, onBack, onNext }: Sl
 
           <h2 className="section-title">Dataran Aman AI vs Jurang Audit Manusia</h2>
 
+          <p className="slide-description">{SLIDE_DESCRIPTIONS.act4}</p>
+
           <DiagramSpotlight
             imageName="act4-jagged-frontier.webp"
             alt="Diagram Jagged Frontier: sisi kiri dataran mulus zona kuat AI, sisi kanan tebing kristal amber dengan neraca keuangan dan kaca pembesar audit manusia"
@@ -397,6 +406,8 @@ export function SlideCard({ act, participantName, division, onBack, onNext }: Sl
         <h2 className="section-title">
           {participantName}, Mana Posisi Kariermu di Divisi {division.name}?
         </h2>
+
+        <p className="slide-description">{SLIDE_DESCRIPTIONS.act5}</p>
 
         <DiagramSpotlight
           imageName="act5-career-tiers.webp"

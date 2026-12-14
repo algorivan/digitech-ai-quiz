@@ -30,7 +30,7 @@ export function QuizCard({
           <span>{question.kicker}</span>
         </div>
         <span className="slide-mode-tag is-quiz">
-          <HelpCircle size={12} /> Kuis Kasus
+          <HelpCircle size={12} /> Kuis Studi Kasus
         </span>
       </div>
 
@@ -66,16 +66,13 @@ export function QuizCard({
         </div>
       )}
 
-      <p
-        style={{
-          margin: '0 0 0.7rem',
-          fontSize: '0.96rem',
-          fontWeight: 900,
-          color: 'var(--ink-heading)',
-        }}
-      >
-        {question.question}
-      </p>
+      <div className="question-box">
+        <div className="question-box-label">Deskripsi Kasus &amp; Pertanyaan</div>
+        <p className="question-narrative">{question.description}</p>
+        <p className="question-prompt">{question.question}</p>
+      </div>
+
+      <div className="choices-heading">Pilihan Jawaban (pilih satu jawaban paling tepat):</div>
 
       <div className="options-list" role="radiogroup" aria-label={question.question}>
         {question.options.map((opt) => {

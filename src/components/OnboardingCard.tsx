@@ -1,5 +1,10 @@
 import { ArrowRight, Check, Monitor } from 'lucide-react'
-import { DIVISIONS, type DivisionId, WEBINAR_META } from '../data/quizData'
+import {
+  DIVISIONS,
+  type DivisionId,
+  ONBOARDING_DESCRIPTION,
+  WEBINAR_META,
+} from '../data/quizData'
 import { DiagramSpotlight } from './DiagramSpotlight'
 
 interface OnboardingCardProps {
@@ -41,6 +46,8 @@ export function OnboardingCard({
           <h1 id="onboarding-title" className="display-title">
             Peta AI Ekonomi &amp; Bisnis 2026
           </h1>
+
+          <p className="lead-description">{ONBOARDING_DESCRIPTION}</p>
 
           <ul className="highlight-list" style={{ marginTop: '0.65rem' }}>
             <li>

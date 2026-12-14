@@ -4,6 +4,7 @@ import {
   ACT2_AI_TYPES,
   ACT2_MATCH_OPTIONS,
   ACT2_MATCH_SCENARIOS,
+  ACT2_QUIZ_DESCRIPTION,
   type AiTypeItem,
 } from '../data/quizData'
 import { DiagramSpotlight } from './DiagramSpotlight'
@@ -44,22 +45,24 @@ export function MatchQuizCard({
         <div className="slide-kicker">
           <span className="slide-kicker-num">02</span>
           <span>/</span>
-          <span>Match 3 Kasus Bisnis</span>
+          <span>Kuis 3 Studi Kasus Bisnis</span>
         </div>
         <span className="slide-mode-tag is-quiz">
-          <HelpCircle size={12} /> {answeredCount}/{totalScenarios} Selesai
+          <HelpCircle size={12} /> {answeredCount}/{totalScenarios} Terjawab
         </span>
       </div>
 
       <h2 id="match-quiz-title" className="section-title">
-        Pasangkan Tiap Kasus ke Mesin AI yang Tepat (+3 Poin)
+        Pilih Mesin AI yang Tepat untuk 3 Kasus Bisnis (+3 Poin)
       </h2>
+
+      <p className="slide-description">{ACT2_QUIZ_DESCRIPTION}</p>
 
       <DiagramSpotlight
         imageName="act2-five-types.webp"
         alt="Diagram peta 5 jenis AI bisnis untuk referensi pencocokan kasus"
         badge="Peta Referensi 5 Mesin AI"
-        caption="Setiap pilihan Anda langsung menyorot pulau mesin AI yang tepat pada diagram"
+        caption="Setiap jawaban yang Anda pilih langsung menyorot pulau mesin AI yang tepat pada diagram"
         hotspots={ACT2_AI_TYPES.map((t) => ({
           id: t.id,
           label: t.shortName,
@@ -81,27 +84,38 @@ export function MatchQuizCard({
               <div className="match-item-head">
                 <span className="match-sector-wrap">
                   <span className="match-sector">
-                    0{idx + 1} · {scenario.sector}
+                    Soal {idx + 1} dari {totalScenarios} · {scenario.sector}
                   </span>
                   <span className="match-metric">{scenario.metricBadge}</span>
                 </span>
                 {isAnswered && (
                   <span className={`match-status ${isCorrect ? 'is-correct' : 'is-wrong'}`}>
-                    {isCorrect ? '✓ Tepat (+1)' : '• Cek alasan'}
+                    {isCorrect ? '✓ Jawaban Tepat (+1)' : '• Lihat Pembahasan'}
                   </span>
                 )}
               </div>
 
+              <h3 className="match-case-title">{scenario.title}</h3>
+              <p className="match-case-desc">{scenario.description}</p>
               <p className="match-prompt">{scenario.prompt}</p>
 
-              <div className="match-choices" role="group" aria-label={`Pilihan untuk ${scenario.sector}`}>
+              <div className="choices-heading is-compact">Pilihan Jawaban:</div>
+
+              <div
+                className="options-list"
+                role="radiogroup"
+                aria-label={`Pilihan jawaban untuk soal ${idx + 1}: ${scenario.title}`}
+              >
                 {ACT2_MATCH_OPTIONS.map((opt) => {
-                  let chipClass = ''
+                  const isSelected = chosen === opt.id
+                  let stateClass = ''
                   if (isAnswered) {
                     if (opt.id === scenario.correctTypeId) {
-                      chipClass = 'is-correct'
-                    } else if (chosen === opt.id) {
-                      chipClass = 'is-wrong'
+                      stateClass = 'is-correct'
+                    } else if (isSelected) {
+                      stateClass = 'is-wrong'
+                    } else {
+                      stateClass = 'is-muted'
                     }
                   }
                   return (
@@ -109,17 +123,28 @@ export function MatchQuizCard({
                       key={opt.id}
                       id={`match-${scenario.id}-${opt.id}`}
                       type="button"
+                      role="radio"
+                      aria-checked={isSelected}
                       disabled={isAnswered}
-                      className={`match-chip ${chipClass}`}
+                      className={`option-btn ${stateClass}`}
                       onClick={() => handleChoose(scenario.id, opt.id)}
                     >
-                      {opt.label}
+                      <span className="option-letter">{opt.letter}</span>
+                      <span className="option-text-stack">
+                        <span className="option-title">{opt.label}</span>
+                        <span className="option-subtext">{opt.description}</span>
+                      </span>
                     </button>
                   )
                 })}
               </div>
 
-              {isAnswered && <p className="match-explain">{scenario.shortReason}</p>}
+              {isAnswered && (
+                <div className={`match-explain-box ${isCorrect ? 'is-correct' : 'is-caution'}`}>
+                  <strong>Pembahasan: </strong>
+                  {scenario.shortReason}
+                </div>
+              )}
             </div>
           )
         })}
@@ -153,7 +178,7 @@ export function MatchQuizCard({
           disabled={!allAnswered}
           onClick={onNext}
         >
-          Babak 03
+          Lanjut ke Babak 03
           <ArrowRight size={16} />
         </button>
       </div>
