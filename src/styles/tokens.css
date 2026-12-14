@@ -1,0 +1,68 @@
+:root {
+  /* Digitech 2026 Editorial Light Palette (matched to official PPTX deck) */
+  --bg-canvas: #faf9fd;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f5f3fa;
+  --bg-surface-tint: #f2ecff;
+  --bg-surface-deep: #2b135b;
+
+  --ink-primary: #282535;
+  --ink-heading: #2b135b;
+  --ink-secondary: #555062;
+  --ink-muted: #767085;
+  --ink-inverse: #ffffff;
+  --ink-inverse-soft: rgba(255, 255, 255, 0.82);
+
+  --brand-primary: #661acc;
+  --brand-hover: #5313ab;
+  --brand-soft-tint: #efe8ff;
+  --brand-accent-muted: #b091ff;
+
+  --border-hairline: #e3dbf0;
+  --border-medium: #d0c3e6;
+  --border-focus: #661acc;
+
+  /* Feedback semantics (calm editorial) */
+  --success-ink: #166534;
+  --success-bg: #eefbf3;
+  --success-border: #b7e4c7;
+
+  --caution-ink: #92400e;
+  --caution-bg: #fffbeb;
+  --caution-border: #f3d48c;
+
+  --info-ink: #2b135b;
+  --info-bg: #f4f0ff;
+
+  /* Typography */
+  --font-sans: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.3125rem;
+  --text-2xl: clamp(1.5rem, 3.2vw, 2rem);
+  --text-3xl: clamp(1.85rem, 4.2vw, 2.65rem);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(43, 19, 91, 0.04), 0 12px 32px -12px rgba(43, 19, 91, 0.08);
+  --shadow-hover: 0 4px 14px -4px rgba(102, 26, 204, 0.14);
+  --shadow-button: 0 4px 12px -2px rgba(102, 26, 204, 0.28);
+
+  /* Layout */
+  --max-width-reading: 820px;
+  --max-width-presenter: 1280px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-normal: 260ms;
+}
